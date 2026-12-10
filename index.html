@@ -78,11 +78,14 @@
 
       html {
         scroll-behavior: smooth;
+        scroll-padding-top: 96px;
       }
 
       body {
         background: var(--surface-900);
         color: #e2e8f0;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
         font-family: "Noto Sans SC", "Space Grotesk", sans-serif;
       }
 
@@ -263,6 +266,128 @@
           0 0 0 1px rgba(13, 150, 104, 0.15);
       }
 
+      /* Selection */
+      ::selection {
+        background: rgba(13, 150, 104, 0.35);
+        color: #fff;
+      }
+
+      /* Section eyebrow label */
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.625rem;
+        color: var(--accent-light);
+        font-size: 0.875rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+      }
+      .eyebrow::before {
+        content: "";
+        width: 1.5rem;
+        height: 2px;
+        border-radius: 1px;
+        background: var(--accent);
+      }
+      .text-center .eyebrow {
+        flex-direction: row-reverse;
+      }
+
+      /* Unified card surface */
+      .ui-card {
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.015));
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+        backdrop-filter: blur(6px);
+      }
+
+      /* Buttons */
+      .btn-primary {
+        background: linear-gradient(135deg, #0d9668, #10b981);
+        color: #fff;
+        box-shadow: 0 8px 24px rgba(13, 150, 104, 0.35);
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+      .btn-primary:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 12px 32px rgba(13, 150, 104, 0.45);
+      }
+      .btn-primary:active {
+        transform: scale(0.98);
+      }
+      .btn-secondary {
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        color: #fff;
+        transition:
+          transform 0.2s ease,
+          background-color 0.2s ease;
+      }
+      .btn-secondary:hover {
+        background: rgba(255, 255, 255, 0.1);
+        transform: translateY(-1px);
+      }
+      .btn-secondary:active {
+        transform: scale(0.98);
+      }
+
+      /* Long mono text wraps instead of overflowing on small screens */
+      .font-mono {
+        overflow-wrap: anywhere;
+      }
+
+      /* Scroll reveal (added by JS; content stays visible without JS) */
+      .reveal {
+        opacity: 0;
+        transform: translateY(20px);
+        transition:
+          opacity 0.6s ease,
+          transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+          box-shadow 0.3s ease;
+      }
+      .reveal.in-view {
+        opacity: 1;
+        transform: none;
+      }
+      .card-hover.reveal.in-view:hover {
+        transform: translateY(-4px) scale(1.01);
+      }
+
+      /* Copy button on command blocks (added by JS) */
+      .copy-btn {
+        position: absolute;
+        top: 0.5rem;
+        right: 0.5rem;
+        padding: 0.25rem 0.625rem;
+        font-size: 0.75rem;
+        font-family: inherit;
+        color: #94a3b8;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 0.5rem;
+        cursor: pointer;
+        opacity: 0;
+        transition:
+          opacity 0.2s ease,
+          color 0.2s ease,
+          background-color 0.2s ease;
+      }
+      .terminal-glow:hover .copy-btn,
+      .copy-btn:focus-visible {
+        opacity: 1;
+      }
+      .copy-btn:hover {
+        color: #fff;
+        background: rgba(255, 255, 255, 0.12);
+      }
+      @media (hover: none) {
+        .copy-btn {
+          opacity: 1;
+        }
+      }
+
       /* Cursor blink */
       .cursor-blink::after {
         content: "▊";
@@ -310,7 +435,7 @@
     <nav
       class="fixed top-0 inset-x-0 z-50 backdrop-blur-xl bg-surface-900/70 border-b border-white/5"
     >
-      <div class="max-w-[1400px] mx-auto px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="max-w-[1200px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
         <a href="#" class="flex items-center gap-3 group">
           <div
             class="w-8 h-8 rounded-lg bg-accent/20 flex items-center justify-center border border-accent/30 group-hover:bg-accent/30 transition-colors"
@@ -319,7 +444,7 @@
           </div>
           <span class="font-display font-semibold text-lg tracking-tight text-white">Feynman</span>
         </a>
-        <div class="hidden md:flex items-center gap-8 text-sm text-muted">
+        <div class="hidden md:flex items-center gap-7 lg:gap-8 text-sm text-muted">
           <a href="#features" class="hover:text-white transition-colors">功能</a>
           <a href="#workflows" class="hover:text-white transition-colors">工作流</a>
           <a href="#agents" class="hover:text-white transition-colors">智能体</a>
@@ -364,8 +489,8 @@
           style="animation: float 8s ease-in-out infinite 2s"
         ></div>
 
-        <div class="max-w-[1400px] mx-auto px-6 lg:px-8 relative">
-          <div class="grid lg:grid-cols-[1fr,1.1fr] gap-16 items-center">
+        <div class="max-w-[1200px] mx-auto px-5 sm:px-8 relative">
+          <div class="grid lg:grid-cols-[1fr,1.1fr] gap-12 lg:gap-16 items-center">
             <!-- Left: Copy -->
             <div>
               <div class="animate-fade-up">
@@ -381,7 +506,7 @@
               </div>
 
               <h1
-                class="font-display font-bold text-5xl lg:text-7xl tracking-tighter leading-[1.05] text-white animate-fade-up delay-1"
+                class="font-display font-bold text-[2.6rem] sm:text-6xl lg:text-7xl tracking-normal leading-[1.15] text-white animate-fade-up delay-1"
               >
                 用 AI 的方式<br />
                 <span class="text-accent-light">做研究</span>
@@ -397,7 +522,7 @@
               <div class="mt-10 flex flex-wrap gap-4 animate-fade-up delay-3">
                 <a
                   href="#install"
-                  class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-accent text-white font-medium text-sm hover:bg-accent-light transition-all active:scale-[0.98]"
+                  class="btn-primary inline-flex items-center gap-2 px-6 py-3 rounded-xl font-medium text-sm"
                 >
                   开始安装
                   <svg
@@ -418,13 +543,15 @@
                   href="https://feynman.is/docs"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white/5 border border-white/10 text-white font-medium text-sm hover:bg-white/10 transition-all active:scale-[0.98]"
+                  class="btn-secondary inline-flex items-center gap-2 px-6 py-3 rounded-xl font-medium text-sm"
                 >
                   阅读文档
                 </a>
               </div>
 
-              <div class="mt-12 flex items-center gap-6 text-sm text-muted animate-fade-up delay-4">
+              <div
+                class="mt-12 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-muted animate-fade-up delay-4"
+              >
                 <div class="flex items-center gap-2">
                   <svg
                     class="w-4 h-4 text-accent-light"
@@ -471,7 +598,7 @@
               >
                 <!-- Terminal header -->
                 <div
-                  class="flex items-center gap-2 px-5 py-3.5 border-b border-white/5 bg-surface-700/50"
+                  class="flex items-center gap-2 px-4 sm:px-5 py-3.5 border-b border-white/5 bg-surface-700/50"
                 >
                   <div class="flex gap-1.5">
                     <div class="w-3 h-3 rounded-full bg-red-500/60"></div>
@@ -481,7 +608,11 @@
                   <span class="ml-3 text-xs text-muted font-mono">feynman</span>
                 </div>
                 <!-- Terminal body -->
-                <div class="p-5 space-y-4 font-mono text-sm leading-relaxed">
+                <div
+                  class="p-5 space-y-4 font-mono text-sm leading-relaxed"
+                  role="img"
+                  aria-label="终端演示：依次运行 feynman、deepresearch、lit 和 replicate 命令"
+                >
                   <div class="animate-slide-right delay-4">
                     <span class="text-accent-light">$</span>
                     <span class="text-white ml-2">feynman</span>
@@ -542,13 +673,11 @@
       </div>
 
       <!-- Features / Workflows -->
-      <section id="features" class="py-24 lg:py-32">
-        <div class="max-w-[1400px] mx-auto px-6 lg:px-8">
-          <div class="max-w-2xl mb-16">
-            <p class="text-accent-light text-sm font-medium tracking-wide uppercase mb-3">
-              功能概览
-            </p>
-            <h2 class="font-display font-bold text-3xl lg:text-5xl tracking-tighter text-white">
+      <section id="features" class="py-20 lg:py-28">
+        <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
+          <div class="max-w-2xl mb-12 lg:mb-14">
+            <p class="eyebrow mb-4">功能概览</p>
+            <h2 class="font-display font-bold text-3xl lg:text-5xl tracking-normal text-white">
               从提问到发表，<br />覆盖完整研究链路
             </h2>
             <p class="mt-4 text-muted text-lg leading-relaxed">
@@ -558,9 +687,7 @@
 
           <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             <!-- Feature cards -->
-            <div
-              class="card-hover group p-6 rounded-2xl bg-surface-800/60 border border-white/5 backdrop-blur-sm"
-            >
+            <div class="card-hover ui-card group p-6 rounded-2xl">
               <div
                 class="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center mb-4 group-hover:bg-accent/20 transition-colors"
               >
@@ -588,9 +715,7 @@
               >
             </div>
 
-            <div
-              class="card-hover group p-6 rounded-2xl bg-surface-800/60 border border-white/5 backdrop-blur-sm"
-            >
+            <div class="card-hover ui-card group p-6 rounded-2xl">
               <div
                 class="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center mb-4 group-hover:bg-accent/20 transition-colors"
               >
@@ -618,9 +743,7 @@
               >
             </div>
 
-            <div
-              class="card-hover group p-6 rounded-2xl bg-surface-800/60 border border-white/5 backdrop-blur-sm"
-            >
+            <div class="card-hover ui-card group p-6 rounded-2xl">
               <div
                 class="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center mb-4 group-hover:bg-accent/20 transition-colors"
               >
@@ -648,9 +771,7 @@
               >
             </div>
 
-            <div
-              class="card-hover group p-6 rounded-2xl bg-surface-800/60 border border-white/5 backdrop-blur-sm"
-            >
+            <div class="card-hover ui-card group p-6 rounded-2xl">
               <div
                 class="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center mb-4 group-hover:bg-accent/20 transition-colors"
               >
@@ -678,9 +799,7 @@
               >
             </div>
 
-            <div
-              class="card-hover group p-6 rounded-2xl bg-surface-800/60 border border-white/5 backdrop-blur-sm"
-            >
+            <div class="card-hover ui-card group p-6 rounded-2xl">
               <div
                 class="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center mb-4 group-hover:bg-accent/20 transition-colors"
               >
@@ -708,9 +827,7 @@
               >
             </div>
 
-            <div
-              class="card-hover group p-6 rounded-2xl bg-surface-800/60 border border-white/5 backdrop-blur-sm"
-            >
+            <div class="card-hover ui-card group p-6 rounded-2xl">
               <div
                 class="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center mb-4 group-hover:bg-accent/20 transition-colors"
               >
@@ -742,14 +859,12 @@
       </section>
 
       <!-- Workflows Table -->
-      <section id="workflows" class="py-24 lg:py-32 bg-surface-800/30">
-        <div class="max-w-[1400px] mx-auto px-6 lg:px-8">
+      <section id="workflows" class="py-20 lg:py-28 bg-surface-800/30">
+        <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
           <div class="grid lg:grid-cols-[1fr,1.5fr] gap-16 items-start">
             <div class="lg:sticky lg:top-28">
-              <p class="text-accent-light text-sm font-medium tracking-wide uppercase mb-3">
-                命令速查
-              </p>
-              <h2 class="font-display font-bold text-3xl lg:text-4xl tracking-tighter text-white">
+              <p class="eyebrow mb-4">命令速查</p>
+              <h2 class="font-display font-bold text-3xl lg:text-4xl tracking-normal text-white">
                 12 个命令，<br />覆盖全部研究工作流
               </h2>
               <p class="mt-4 text-muted leading-relaxed">
@@ -762,79 +877,79 @@
             >
               <div class="divide-y divide-white/5">
                 <div
-                  class="grid grid-cols-[180px,1fr] sm:grid-cols-[200px,1fr] px-5 py-3 bg-surface-700/30"
+                  class="grid grid-cols-[124px,1fr] sm:grid-cols-[200px,1fr] px-4 sm:px-5 py-3 bg-surface-700/40"
                 >
                   <span class="text-xs font-medium text-muted uppercase tracking-wider">命令</span>
                   <span class="text-xs font-medium text-muted uppercase tracking-wider">功能</span>
                 </div>
                 <div
-                  class="grid grid-cols-[180px,1fr] sm:grid-cols-[200px,1fr] px-5 py-3.5 hover:bg-white/[0.02] transition-colors"
+                  class="grid grid-cols-[124px,1fr] sm:grid-cols-[200px,1fr] px-4 sm:px-5 py-3.5 hover:bg-white/[0.02] transition-colors"
                 >
                   <code class="text-sm font-mono text-accent-light">/deepresearch</code>
                   <span class="text-sm text-slate-300">深度多源调研</span>
                 </div>
                 <div
-                  class="grid grid-cols-[180px,1fr] sm:grid-cols-[200px,1fr] px-5 py-3.5 hover:bg-white/[0.02] transition-colors"
+                  class="grid grid-cols-[124px,1fr] sm:grid-cols-[200px,1fr] px-4 sm:px-5 py-3.5 hover:bg-white/[0.02] transition-colors"
                 >
                   <code class="text-sm font-mono text-accent-light">/lit</code>
                   <span class="text-sm text-slate-300">论文搜索和原始文献综述</span>
                 </div>
                 <div
-                  class="grid grid-cols-[180px,1fr] sm:grid-cols-[200px,1fr] px-5 py-3.5 hover:bg-white/[0.02] transition-colors"
+                  class="grid grid-cols-[124px,1fr] sm:grid-cols-[200px,1fr] px-4 sm:px-5 py-3.5 hover:bg-white/[0.02] transition-colors"
                 >
                   <code class="text-sm font-mono text-accent-light">/review</code>
                   <span class="text-sm text-slate-300">模拟同行评审，含严重程度和修订计划</span>
                 </div>
                 <div
-                  class="grid grid-cols-[180px,1fr] sm:grid-cols-[200px,1fr] px-5 py-3.5 hover:bg-white/[0.02] transition-colors"
+                  class="grid grid-cols-[124px,1fr] sm:grid-cols-[200px,1fr] px-4 sm:px-5 py-3.5 hover:bg-white/[0.02] transition-colors"
                 >
                   <code class="text-sm font-mono text-accent-light">/audit</code>
                   <span class="text-sm text-slate-300">论文与代码库不匹配审计</span>
                 </div>
                 <div
-                  class="grid grid-cols-[180px,1fr] sm:grid-cols-[200px,1fr] px-5 py-3.5 hover:bg-white/[0.02] transition-colors"
+                  class="grid grid-cols-[124px,1fr] sm:grid-cols-[200px,1fr] px-4 sm:px-5 py-3.5 hover:bg-white/[0.02] transition-colors"
                 >
                   <code class="text-sm font-mono text-accent-light">/replicate</code>
                   <span class="text-sm text-slate-300">在本地或云端 GPU 复现实验</span>
                 </div>
                 <div
-                  class="grid grid-cols-[180px,1fr] sm:grid-cols-[200px,1fr] px-5 py-3.5 hover:bg-white/[0.02] transition-colors"
+                  class="grid grid-cols-[124px,1fr] sm:grid-cols-[200px,1fr] px-4 sm:px-5 py-3.5 hover:bg-white/[0.02] transition-colors"
                 >
                   <code class="text-sm font-mono text-accent-light">/compare</code>
                   <span class="text-sm text-slate-300">来源对比矩阵</span>
                 </div>
                 <div
-                  class="grid grid-cols-[180px,1fr] sm:grid-cols-[200px,1fr] px-5 py-3.5 hover:bg-white/[0.02] transition-colors"
+                  class="grid grid-cols-[124px,1fr] sm:grid-cols-[200px,1fr] px-4 sm:px-5 py-3.5 hover:bg-white/[0.02] transition-colors"
                 >
                   <code class="text-sm font-mono text-accent-light">/draft</code>
                   <span class="text-sm text-slate-300">基于研究发现撰写论文式草稿</span>
                 </div>
                 <div
-                  class="grid grid-cols-[180px,1fr] sm:grid-cols-[200px,1fr] px-5 py-3.5 hover:bg-white/[0.02] transition-colors"
+                  class="grid grid-cols-[124px,1fr] sm:grid-cols-[200px,1fr] px-4 sm:px-5 py-3.5 hover:bg-white/[0.02] transition-colors"
                 >
                   <code class="text-sm font-mono text-accent-light">/autoresearch</code>
                   <span class="text-sm text-slate-300">自主实验循环</span>
                 </div>
                 <div
-                  class="grid grid-cols-[180px,1fr] sm:grid-cols-[200px,1fr] px-5 py-3.5 hover:bg-white/[0.02] transition-colors"
+                  class="grid grid-cols-[124px,1fr] sm:grid-cols-[200px,1fr] px-4 sm:px-5 py-3.5 hover:bg-white/[0.02] transition-colors"
                 >
                   <code class="text-sm font-mono text-accent-light">/recipe</code>
                   <span class="text-sm text-slate-300">基于论文与代码的 ML 训练方案排序</span>
                 </div>
                 <div
-                  class="grid grid-cols-[180px,1fr] sm:grid-cols-[200px,1fr] px-5 py-3.5 hover:bg-white/[0.02] transition-colors"
+                  class="grid grid-cols-[124px,1fr] sm:grid-cols-[200px,1fr] px-4 sm:px-5 py-3.5 hover:bg-white/[0.02] transition-colors"
                 >
                   <code class="text-sm font-mono text-accent-light">/summarize</code>
                   <span class="text-sm text-slate-300">总结论文、仓库或 PDF</span>
                 </div>
                 <div
-                  class="grid grid-cols-[180px,1fr] sm:grid-cols-[200px,1fr] px-5 py-3.5 hover:bg-white/[0.02] transition-colors"
+                  class="grid grid-cols-[124px,1fr] sm:grid-cols-[200px,1fr] px-4 sm:px-5 py-3.5 hover:bg-white/[0.02] transition-colors"
                 >
                   <code class="text-sm font-mono text-accent-light">/watch</code>
                   <span class="text-sm text-slate-300">持续研究监控</span>
                 </div>
                 <div
-                  class="grid grid-cols-[180px,1fr] sm:grid-cols-[200px,1fr] px-5 py-3.5 hover:bg-white/[0.02] transition-colors"
+                  class="grid grid-cols-[124px,1fr] sm:grid-cols-[200px,1fr] px-4 sm:px-5 py-3.5 hover:bg-white/[0.02] transition-colors"
                 >
                   <code class="text-sm font-mono text-accent-light">/outputs</code>
                   <span class="text-sm text-slate-300">浏览所有研究成果</span>
@@ -846,11 +961,11 @@
       </section>
 
       <!-- Agents -->
-      <section id="agents" class="py-24 lg:py-32">
-        <div class="max-w-[1400px] mx-auto px-6 lg:px-8">
-          <div class="text-center max-w-2xl mx-auto mb-16">
-            <p class="text-accent-light text-sm font-medium tracking-wide uppercase mb-3">智能体</p>
-            <h2 class="font-display font-bold text-3xl lg:text-5xl tracking-tighter text-white">
+      <section id="agents" class="py-20 lg:py-28">
+        <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
+          <div class="text-center max-w-2xl mx-auto mb-12 lg:mb-14">
+            <p class="eyebrow mb-4">智能体</p>
+            <h2 class="font-display font-bold text-3xl lg:text-5xl tracking-normal text-white">
               四个专业智能体，协同工作
             </h2>
             <p class="mt-4 text-muted text-lg leading-relaxed">
@@ -859,14 +974,12 @@
           </div>
 
           <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div
-              class="card-hover relative p-6 rounded-2xl bg-surface-800/60 border border-white/5 backdrop-blur-sm text-center"
-            >
+            <div class="card-hover ui-card relative p-6 rounded-2xl text-center">
               <div
-                class="w-14 h-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center mx-auto mb-5"
+                class="w-14 h-14 rounded-2xl bg-accent/10 border border-accent/20 flex items-center justify-center mx-auto mb-5"
               >
                 <svg
-                  class="w-7 h-7 text-emerald-400"
+                  class="w-7 h-7 text-accent-light"
                   fill="none"
                   stroke="currentColor"
                   stroke-width="1.5"
@@ -883,14 +996,12 @@
               <p class="text-muted text-sm leading-relaxed">跨论文、网页、仓库、文档收集证据</p>
             </div>
 
-            <div
-              class="card-hover relative p-6 rounded-2xl bg-surface-800/60 border border-white/5 backdrop-blur-sm text-center"
-            >
+            <div class="card-hover ui-card relative p-6 rounded-2xl text-center">
               <div
-                class="w-14 h-14 rounded-2xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center mx-auto mb-5"
+                class="w-14 h-14 rounded-2xl bg-accent/10 border border-accent/20 flex items-center justify-center mx-auto mb-5"
               >
                 <svg
-                  class="w-7 h-7 text-amber-400"
+                  class="w-7 h-7 text-accent-light"
                   fill="none"
                   stroke="currentColor"
                   stroke-width="1.5"
@@ -907,14 +1018,12 @@
               <p class="text-muted text-sm leading-relaxed">模拟同行评审，分级反馈</p>
             </div>
 
-            <div
-              class="card-hover relative p-6 rounded-2xl bg-surface-800/60 border border-white/5 backdrop-blur-sm text-center"
-            >
+            <div class="card-hover ui-card relative p-6 rounded-2xl text-center">
               <div
-                class="w-14 h-14 rounded-2xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center mx-auto mb-5"
+                class="w-14 h-14 rounded-2xl bg-accent/10 border border-accent/20 flex items-center justify-center mx-auto mb-5"
               >
                 <svg
-                  class="w-7 h-7 text-blue-400"
+                  class="w-7 h-7 text-accent-light"
                   fill="none"
                   stroke="currentColor"
                   stroke-width="1.5"
@@ -931,14 +1040,12 @@
               <p class="text-muted text-sm leading-relaxed">基于研究笔记撰写结构化草稿</p>
             </div>
 
-            <div
-              class="card-hover relative p-6 rounded-2xl bg-surface-800/60 border border-white/5 backdrop-blur-sm text-center"
-            >
+            <div class="card-hover ui-card relative p-6 rounded-2xl text-center">
               <div
-                class="w-14 h-14 rounded-2xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center mx-auto mb-5"
+                class="w-14 h-14 rounded-2xl bg-accent/10 border border-accent/20 flex items-center justify-center mx-auto mb-5"
               >
                 <svg
-                  class="w-7 h-7 text-purple-400"
+                  class="w-7 h-7 text-accent-light"
                   fill="none"
                   stroke="currentColor"
                   stroke-width="1.5"
@@ -959,13 +1066,11 @@
       </section>
 
       <!-- Tools & Skills -->
-      <section id="tools" class="py-24 lg:py-32 bg-surface-800/30">
-        <div class="max-w-[1400px] mx-auto px-6 lg:px-8">
-          <div class="max-w-2xl mb-16">
-            <p class="text-accent-light text-sm font-medium tracking-wide uppercase mb-3">
-              技能与工具
-            </p>
-            <h2 class="font-display font-bold text-3xl lg:text-5xl tracking-tighter text-white">
+      <section id="tools" class="py-20 lg:py-28 bg-surface-800/30">
+        <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
+          <div class="max-w-2xl mb-12 lg:mb-14">
+            <p class="eyebrow mb-4">技能与工具</p>
+            <h2 class="font-display font-bold text-3xl lg:text-5xl tracking-normal text-white">
               开箱即用的研究工具链
             </h2>
             <p class="mt-4 text-muted text-lg leading-relaxed">
@@ -974,13 +1079,11 @@
           </div>
 
           <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            <div
-              class="card-hover flex items-start gap-4 p-5 rounded-xl bg-surface-800/60 border border-white/5"
-            >
+            <div class="card-hover ui-card flex items-start gap-4 p-5 rounded-2xl">
               <div
-                class="w-10 h-10 shrink-0 rounded-lg bg-rose-500/10 flex items-center justify-center"
+                class="w-10 h-10 shrink-0 rounded-lg bg-accent/10 flex items-center justify-center"
               >
-                <span class="text-lg">α</span>
+                <span class="text-lg text-accent-light">α</span>
               </div>
               <div>
                 <h4 class="font-display font-semibold text-white mb-1">AlphaXiv</h4>
@@ -988,14 +1091,12 @@
               </div>
             </div>
 
-            <div
-              class="card-hover flex items-start gap-4 p-5 rounded-xl bg-surface-800/60 border border-white/5"
-            >
+            <div class="card-hover ui-card flex items-start gap-4 p-5 rounded-2xl">
               <div
-                class="w-10 h-10 shrink-0 rounded-lg bg-sky-500/10 flex items-center justify-center"
+                class="w-10 h-10 shrink-0 rounded-lg bg-accent/10 flex items-center justify-center"
               >
                 <svg
-                  class="w-5 h-5 text-sky-400"
+                  class="w-5 h-5 text-accent-light"
                   fill="none"
                   stroke="currentColor"
                   stroke-width="1.5"
@@ -1014,14 +1115,12 @@
               </div>
             </div>
 
-            <div
-              class="card-hover flex items-start gap-4 p-5 rounded-xl bg-surface-800/60 border border-white/5"
-            >
+            <div class="card-hover ui-card flex items-start gap-4 p-5 rounded-2xl">
               <div
-                class="w-10 h-10 shrink-0 rounded-lg bg-indigo-500/10 flex items-center justify-center"
+                class="w-10 h-10 shrink-0 rounded-lg bg-accent/10 flex items-center justify-center"
               >
                 <svg
-                  class="w-5 h-5 text-indigo-400"
+                  class="w-5 h-5 text-accent-light"
                   fill="none"
                   stroke="currentColor"
                   stroke-width="1.5"
@@ -1042,14 +1141,12 @@
               </div>
             </div>
 
-            <div
-              class="card-hover flex items-start gap-4 p-5 rounded-xl bg-surface-800/60 border border-white/5"
-            >
+            <div class="card-hover ui-card flex items-start gap-4 p-5 rounded-2xl">
               <div
-                class="w-10 h-10 shrink-0 rounded-lg bg-teal-500/10 flex items-center justify-center"
+                class="w-10 h-10 shrink-0 rounded-lg bg-accent/10 flex items-center justify-center"
               >
                 <svg
-                  class="w-5 h-5 text-teal-400"
+                  class="w-5 h-5 text-accent-light"
                   fill="none"
                   stroke="currentColor"
                   stroke-width="1.5"
@@ -1068,14 +1165,12 @@
               </div>
             </div>
 
-            <div
-              class="card-hover flex items-start gap-4 p-5 rounded-xl bg-surface-800/60 border border-white/5"
-            >
+            <div class="card-hover ui-card flex items-start gap-4 p-5 rounded-2xl">
               <div
-                class="w-10 h-10 shrink-0 rounded-lg bg-orange-500/10 flex items-center justify-center"
+                class="w-10 h-10 shrink-0 rounded-lg bg-accent/10 flex items-center justify-center"
               >
                 <svg
-                  class="w-5 h-5 text-orange-400"
+                  class="w-5 h-5 text-accent-light"
                   fill="none"
                   stroke="currentColor"
                   stroke-width="1.5"
@@ -1096,14 +1191,12 @@
               </div>
             </div>
 
-            <div
-              class="card-hover flex items-start gap-4 p-5 rounded-xl bg-surface-800/60 border border-white/5"
-            >
+            <div class="card-hover ui-card flex items-start gap-4 p-5 rounded-2xl">
               <div
-                class="w-10 h-10 shrink-0 rounded-lg bg-lime-500/10 flex items-center justify-center"
+                class="w-10 h-10 shrink-0 rounded-lg bg-accent/10 flex items-center justify-center"
               >
                 <svg
-                  class="w-5 h-5 text-lime-400"
+                  class="w-5 h-5 text-accent-light"
                   fill="none"
                   stroke="currentColor"
                   stroke-width="1.5"
@@ -1126,16 +1219,12 @@
       </section>
 
       <!-- How it works -->
-      <section class="py-24 lg:py-32 relative overflow-hidden">
+      <section class="py-20 lg:py-28 relative overflow-hidden">
         <div class="absolute inset-0 grid-pattern opacity-50"></div>
-        <div class="max-w-[1400px] mx-auto px-6 lg:px-8 relative">
+        <div class="max-w-[1200px] mx-auto px-5 sm:px-8 relative">
           <div class="max-w-3xl mx-auto text-center">
-            <p class="text-accent-light text-sm font-medium tracking-wide uppercase mb-3">
-              工作原理
-            </p>
-            <h2
-              class="font-display font-bold text-3xl lg:text-5xl tracking-tighter text-white mb-6"
-            >
+            <p class="eyebrow mb-4">工作原理</p>
+            <h2 class="font-display font-bold text-3xl lg:text-5xl tracking-normal text-white mb-6">
               构建在成熟的开源基础之上
             </h2>
             <p class="text-muted text-lg leading-relaxed mb-12">
@@ -1163,20 +1252,20 @@
             </p>
 
             <div class="grid sm:grid-cols-3 gap-6">
-              <div class="p-6 rounded-2xl bg-surface-800/40 border border-white/5">
-                <div class="text-3xl font-display font-bold text-accent-light mb-2">100%</div>
+              <div class="ui-card p-6 rounded-2xl">
+                <div class="text-4xl font-display font-bold text-accent-light mb-2">100%</div>
                 <p class="text-sm text-muted">来源可追溯</p>
                 <p class="text-xs text-slate-500 mt-1">
                   每个声明都链接到论文、文档或仓库的直接 URL
                 </p>
               </div>
-              <div class="p-6 rounded-2xl bg-surface-800/40 border border-white/5">
-                <div class="text-3xl font-display font-bold text-accent-light mb-2">MIT</div>
+              <div class="ui-card p-6 rounded-2xl">
+                <div class="text-4xl font-display font-bold text-accent-light mb-2">MIT</div>
                 <p class="text-sm text-muted">开源许可</p>
                 <p class="text-xs text-slate-500 mt-1">自由使用、修改和分发</p>
               </div>
-              <div class="p-6 rounded-2xl bg-surface-800/40 border border-white/5">
-                <div class="text-3xl font-display font-bold text-accent-light mb-2">4</div>
+              <div class="ui-card p-6 rounded-2xl">
+                <div class="text-4xl font-display font-bold text-accent-light mb-2">4</div>
                 <p class="text-sm text-muted">专业智能体</p>
                 <p class="text-xs text-slate-500 mt-1">自动调度，协同完成研究任务</p>
               </div>
@@ -1186,14 +1275,12 @@
       </section>
 
       <!-- Install -->
-      <section id="install" class="py-24 lg:py-32 bg-surface-800/30">
-        <div class="max-w-[1400px] mx-auto px-6 lg:px-8">
+      <section id="install" class="py-20 lg:py-28 bg-surface-800/30">
+        <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
           <div class="max-w-3xl mx-auto">
             <div class="text-center mb-12">
-              <p class="text-accent-light text-sm font-medium tracking-wide uppercase mb-3">
-                快速开始
-              </p>
-              <h2 class="font-display font-bold text-3xl lg:text-5xl tracking-tighter text-white">
+              <p class="eyebrow mb-4">快速开始</p>
+              <h2 class="font-display font-bold text-3xl lg:text-5xl tracking-normal text-white">
                 一行命令，立即安装
               </h2>
               <p class="mt-4 text-muted text-lg leading-relaxed">
@@ -1237,14 +1324,14 @@
                 class="terminal-glow rounded-xl bg-surface-800/80 border border-white/5 p-4 font-mono text-sm"
               >
                 <div class="flex items-center gap-3">
-                  <span class="text-blue-400 select-none">PS&gt;</span>
+                  <span class="text-accent-light select-none">PS&gt;</span>
                   <code class="text-slate-200">irm https://feynman.is/install.ps1 | iex</code>
                 </div>
               </div>
             </div>
 
             <!-- Skills only -->
-            <div class="p-6 rounded-2xl bg-surface-800/40 border border-white/5">
+            <div class="ui-card p-6 rounded-2xl">
               <h3 class="font-display font-semibold text-white text-lg mb-3">仅安装研究技能</h3>
               <p class="text-muted text-sm leading-relaxed mb-4">
                 如果只需要研究技能而不需要完整终端应用，可以单独安装技能包。
@@ -1257,7 +1344,7 @@
                   >
                 </div>
                 <div class="rounded-lg bg-surface-900/60 p-3 font-mono text-sm">
-                  <span class="text-blue-400 select-none">PS&gt;</span>
+                  <span class="text-accent-light select-none">PS&gt;</span>
                   <span class="text-slate-300 ml-2"
                     >irm https://feynman.is/install-skills.ps1 | iex</span
                   >
@@ -1301,15 +1388,11 @@
       </section>
 
       <!-- Contribute -->
-      <section class="py-24 lg:py-32">
-        <div class="max-w-[1400px] mx-auto px-6 lg:px-8">
+      <section class="py-20 lg:py-28">
+        <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
           <div class="max-w-3xl mx-auto text-center">
-            <p class="text-accent-light text-sm font-medium tracking-wide uppercase mb-3">
-              参与贡献
-            </p>
-            <h2
-              class="font-display font-bold text-3xl lg:text-5xl tracking-tighter text-white mb-6"
-            >
+            <p class="eyebrow mb-4">参与贡献</p>
+            <h2 class="font-display font-bold text-3xl lg:text-5xl tracking-normal text-white mb-6">
               一起构建更好的研究工具
             </h2>
             <p class="text-muted text-lg leading-relaxed mb-8">
@@ -1337,7 +1420,7 @@
                 href="https://github.com/Companion-Inc/feynman/blob/main/CONTRIBUTING.md"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-accent text-white font-medium text-sm hover:bg-accent-light transition-all active:scale-[0.98]"
+                class="btn-primary inline-flex items-center gap-2 px-6 py-3 rounded-xl font-medium text-sm"
               >
                 贡献者指南
                 <svg
@@ -1358,7 +1441,7 @@
                 href="https://github.com/Companion-Inc/feynman"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white/5 border border-white/10 text-white font-medium text-sm hover:bg-white/10 transition-all active:scale-[0.98]"
+                class="btn-secondary inline-flex items-center gap-2 px-6 py-3 rounded-xl font-medium text-sm"
               >
                 <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
                   <path
@@ -1375,7 +1458,7 @@
 
     <!-- Footer -->
     <footer class="border-t border-white/5 py-12">
-      <div class="max-w-[1400px] mx-auto px-6 lg:px-8">
+      <div class="max-w-[1200px] mx-auto px-5 sm:px-8">
         <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
           <div class="flex items-center gap-3">
             <div
@@ -1411,5 +1494,74 @@
         </div>
       </div>
     </footer>
+    <script>
+      // Copy buttons on install command blocks
+      document.querySelectorAll("code, span").forEach(function (code) {
+        var text = code.textContent.trim();
+        if (!/^(curl|irm)\s/.test(text)) return;
+        var box = code;
+        while (
+          box &&
+          !box.classList.contains("terminal-glow") &&
+          !box.classList.contains("bg-surface-900/60")
+        ) {
+          box = box.parentElement;
+        }
+        if (!box || box.querySelector(".copy-btn")) return;
+        if (getComputedStyle(box).position === "static") box.style.position = "relative";
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "copy-btn";
+        btn.textContent = "复制";
+        btn.setAttribute("aria-label", "复制命令");
+        btn.addEventListener("click", function () {
+          function done() {
+            btn.textContent = "已复制";
+            setTimeout(function () {
+              btn.textContent = "复制";
+            }, 1600);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done, done);
+          } else {
+            var ta = document.createElement("textarea");
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            ta.remove();
+            done();
+          }
+        });
+        box.appendChild(btn);
+      });
+
+      // Reveal elements on scroll
+      var revealEls = document.querySelectorAll(
+        "main section h2, main section .card-hover, #workflows .rounded-2xl, #install .terminal-glow",
+      );
+      revealEls.forEach(function (el, i) {
+        el.classList.add("reveal");
+        el.style.transitionDelay = (i % 3) * 70 + "ms";
+      });
+      var observer = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              var el = entry.target;
+              el.classList.add("in-view");
+              setTimeout(function () {
+                el.style.transitionDelay = "0ms";
+              }, 800);
+              observer.unobserve(el);
+            }
+          });
+        },
+        { threshold: 0.12 },
+      );
+      revealEls.forEach(function (el) {
+        observer.observe(el);
+      });
+    </script>
   </body>
 </html>
